@@ -240,3 +240,21 @@ body[data-slug="mis"] .sec.meal-why .glass-tile p:not(:has(>.btn)),body[data-slu
 .ft-bottom .mo{margin-left:auto}
 @media(max-width:850px){.ft-main{grid-template-columns:repeat(2,minmax(0,1fr))}.ft-about{grid-column:1/-1}.ft-about p{max-width:60ch}}
 @media(max-width:520px){.ft-main{grid-template-columns:1fr;padding:1.1rem}.ft-about{grid-column:auto}.ft-col{padding-top:.2rem}.ft-bottom{margin:0 1.1rem}.ft-bottom .mo{margin-left:0}}
+
+
+/* MEAL and MIS January 2027 enrollment deadline */
+.scope-enrolment-panel{display:grid;gap:.8rem;max-width:760px;margin:1.25rem 0;padding:1rem 1.2rem;border:1px solid #69d9cf66;border-radius:16px;background:linear-gradient(135deg,#0b3945,#102b48);color:#fff;box-shadow:0 12px 30px #061a2b33}
+.scope-enrolment-panel>strong{font-size:1rem;color:#a6f2e6}
+.scope-enrolment-panel>span{font-size:.9rem;color:#e5f4fa}
+.scope-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem}
+.scope-countdown>span{display:grid;justify-items:center;gap:.15rem;padding:.65rem .3rem;border:1px solid #ffffff26;border-radius:10px;background:#ffffff0d}
+.scope-countdown b{font-size:clamp(1.25rem,3vw,1.8rem);font-variant-numeric:tabular-nums;color:#fff}
+.scope-countdown small{font-size:.7rem;color:#b8d5df}
+.scope-enrolment-status{margin:0;font-size:.85rem;font-weight:800;color:#91eee2}
+.scope-enrolment-panel.is-closed{border-color:#ff9b9b88;background:linear-gradient(135deg,#48242c,#302238)}
+.scope-enrolment-panel.is-closed .scope-enrolment-status{color:#ffd0d0}
+.scope-closed-label{display:inline-flex;align-items:center;justify-content:center;padding:.65rem 1rem;border:1px solid #b42332;border-radius:999px;background:#b4233214;color:#a51f2b;font-size:.85rem;font-weight:900}
+.scope-deadline-passed{max-width:900px;margin:2rem auto;padding:clamp(1.5rem,5vw,3rem);border-radius:20px;background:#f7fafc}
+.scope-deadline-passed h1{color:#a51f2b}
+.scope-deadline-passed>p{max-width:65ch}
+@media(max-width:480px){.scope-enrolment-panel{padding:.85rem}.scope-countdown{gap:.35rem}.scope-countdown>span{padding:.55rem .15rem}.scope-countdown small{font-size:.62rem}}
