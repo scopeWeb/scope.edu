@@ -13,6 +13,8 @@ const ENROL_HEAD = ['Time', 'Reference', 'Course', 'Name', 'Email', 'Phone', 'Or
 const INT_HEAD = ['Time', 'Name', 'Email', 'Phone', 'Course interest'];
 const INT_PAY_HEAD = ['Time','Payment ID','Registration Reference','Course slug','Course','Learner Name','Email','Country','Amount','Currency','Status','Verified email sent','Admin notes'];
 const INT_PAY_STATUSES = ['Instructions sent','Pending','Verified','Rejected','Email failed'];
+const ENROLMENT_CUTOFF = new Date('2027-01-03T00:00:00+06:00');
+function enrolmentClosed_() { return Date.now() >= ENROLMENT_CUTOFF.getTime(); }
 
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function s_(v) { v = String(v == null ? '' : v).trim().slice(0, 200); return /^[=+\-@]/.test(v) ? "'" + v : v; } // blocks spreadsheet formula injection
@@ -74,6 +76,7 @@ function verifyTurnstile_(token) {
 }
 
 function enrol_(p) {
+  if (['meal','mis'].indexOf(String(p.courseSlug || '')) !== -1 && enrolmentClosed_()) return json_({ ok: false, error: 'deadline_passed' });
   const name = s_(p.name), email = s_(p.email).toLowerCase(), phone = s_(p.phone), sender = s_(p.sender), trx = s_(p.trxid).toUpperCase(), ref = s_(p.ref);
   const course = COURSES[p.courseSlug];
   const mob = /^01[3-9]\d{8}$/;
@@ -162,6 +165,7 @@ function internationalPaymentsOpen_() {
 }
 
 function internationalPaymentRequest_(p) {
+  if (['meal','mis'].indexOf(String(p.course || '')) !== -1 && enrolmentClosed_()) return json_({ok:false,error:'deadline_passed'});
   const reference = String(p.reference || '').trim();
   const email = String(p.email || '').trim().toLowerCase();
   const slug = String(p.course || '').trim();
@@ -247,6 +251,7 @@ function sendInternationalVerifiedRow_(row) {
 }
 
 function international_(p) {
+ if (p.interestMode === 'international' && ['meal','mis'].indexOf(String(p.course || '')) !== -1 && enrolmentClosed_()) return json_({ok:false,error:'deadline_passed'});
  const titles = {"meal":"Practical MEAL Training for NGO & Humanitarian Professionals","office-skills":"Computer Skills for Office Work","mis":"MIS & Information Management: Excel, Power BI and Data Management","data-analytics":"Data Analytics: Excel and Power BI","medical-data-science":"Data Science for Medical Data: Breast Cancer Classification","public-health-ml-research":"Public Health Research with Machine Learning","medical-nlp-evidence-review":"Medical NLP: Clinical Evidence Review Assistant","python-sql":"Python and SQL for Data Analysis","research":"Research Methods: SPSS, R, Proposal and Report Writing"};
  const international=p.interestMode==='international'&&(p.course==='meal'||p.course==='mis');
  const mis=p.course==='mis';
